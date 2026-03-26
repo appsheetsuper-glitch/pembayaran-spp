@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    :root { --primary: #3b82f6; }
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div id="app">
+    <!-- This would be the compiled React app or a simpler version -->
+    <div class="h-screen flex items-center justify-center">
+      <div class="text-center">
+        <h1 class="text-2xl font-bold">Sistem SPP Digital</h1>
+        <p>Silahkan deploy versi React yang telah disediakan untuk pengalaman terbaik.</p>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Mocking google.script.run for local testing
+    if (typeof google === 'undefined') {
+      window.google = {
+        script: {
+          run: {
+            withSuccessHandler: function(cb) {
+              return {
+                checkLogin: (u, p) => cb(u === 'admin' && p === '123'),
+                getSettings: () => cb({ schoolName: 'Test School' })
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
